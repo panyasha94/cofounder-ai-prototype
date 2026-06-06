@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Co-Founder AI · Прототип</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+/* ══════════════════════════════════════
+   DESIGN TOKENS
+══════════════════════════════════════ */
+:root {
+  --bg:       #0F0F1A;
+  --bg2:      #141420;
+  --bg3:      #1A1A2E;
+  --bg4:      #1E1E32;
+  --acc:      #6C63FF;
+  --acc-lt:   rgba(108,99,255,0.12);
+  --acc-brd:  rgba(108,99,255,0.28);
+  --grn:      #10B981;
+  --grn-lt:   rgba(16,185,129,0.12);
+  --grn-brd:  rgba(16,185,129,0.3);
+  --yel:      #F59E0B;
+  --yel-lt:   rgba(245,158,11,0.12);
+  --yel-brd:  rgba(245,158,11,0.3);
+  --red:      #EF4444;
+  --red-lt:   rgba(239,68,68,0.1);
+  --red-brd:  rgba(239,68,68,0.25);
+  --org:      #F97316;
+  --txt:      #E4E4F0;
+  --txt2:     #8888A8;
+  --txt3:     #5A5A78;
+  --brd:      rgba(255,255,255,0.08);
+  --brd2:     rgba(255,255,255,0.12);
+  --card:     rgba(255,255,255,0.035);
+  --r-sm:     8px;
+  --r-md:     12px;
+  --r-lg:     16px;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--txt);
+  min-height: 100vh;
+  line-height: 1.5;
+  font-size: 14px;
+}
+
+/* ══════════════════════════════════════
+   NAV
+══════════════════════════════════════ */
+.nav {
+  position: sticky; top:0; z-index:100;
+  display: flex; align-items: center; gap:0;
+  padding: 0 24px;
+  height: 52px;
+  background: var(--bg3);
+  border-bottom: 1px solid var(--brd);
+  backdrop-filter: blur(12px);
+}
+.logo {
+  display: flex; align-items: center; gap: 8px;
+  font-family: 'Syne', sans-serif;
+  font-weight: 800; font-size: 15px;
+  color: var(--txt);
+  margin-right: 28px;
+  white-space: nowrap;
+  letter-spacing: -0.3px;
+}
+.logo-dot {
+  width: 9px; height: 9px; border-radius: 50%;
+  background: var(--acc);
+  box-shadow: 0 0 8px rgba(108,99,255,0.6);
+}
+.tabs { display:flex; gap:2px; overflow-x:auto; scrollbar-width:none; flex:1; }
+.tabs::-webkit-scrollbar { display:none; }
+.tab {
+  padding: 6px 14px;
+  font-size: 12.5px; font-weight: 500;
+  color: var(--txt2);
+  cursor: pointer;
+  border-radius: var(--r-sm);
+  white-space: nowrap;
+  border: 1px solid transparent;
+  transition: all 0.15s;
+  letter-spacing: 0.1px;
+}
+.tab:hover { color: var(--txt); background: rgba(255,255,255,0.05); }
+.tab.on {
+  color: #a89eff;
+  background: var(--acc-lt);
+  border-color: var(--acc-brd);
+}
+
+/* ══════════════════════════════════════
+   SCREENS
+══════════════════════════════════════ */
+.screen { display:none; padding: 28px 24px 52px; max-width: 1140px; margin: 0 auto; }
+.screen.on { display:block; animation: fadeUp .22s ease; }
+@keyframes fadeUp { from{opacity:0;transform:translateY(7px)} to{opacity:1;transform:translateY(0)} }
+
+/* ══════════════════════════════════════
+   TYPOGRAPHY
+══════════════════════════════════════ */
+.ph { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:24px; flex-wrap:wrap; gap:12px; }
+.ph-t { font-family:'Syne',sans-serif; font-size:22px; font-weight:800; letter-spacing:-0.5px; margin-bottom:3px; }
+.ph-s { font-size:12px; color:var(--txt2); }
+.sec { font-family:'Syne',sans-serif; font-size:11px; font-weight:700; color:var(--txt2); text-transform:uppercase; letter-spacing:0.9px; margin-bottom:12px; }
+
+/* ══════════════════════════════════════
+   LAYOUT
+══════════════════════════════════════ */
+.g2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.g3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; }
+.g4 { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+.mb12 { margin-bottom:12px; }
+.mb16 { margin-bottom:16px; }
+.mb20 { margin-bottom:20px; }
+
+/* ══════════════════════════════════════
+   CARD
+══════════════════════════════════════ */
+.card {
+  background: var(--bg3);
+  border: 1px solid var(--brd);
+  border-radius: var(--r-md);
+  padding: 18px;
+}
+.card-sm { background:var(--bg4); border:1px solid var(--brd); border-radius:var(--r-sm); padding:14px 16px; }
+
+/* ══════════════════════════════════════
+   STAT CARD
+══════════════════════════════════════ */
+.stat { background:var(--bg4); border:1px solid var(--brd); border-radius:var(--r-md); padding:16px 18px; }
+.stat-n { font-family:'Syne',sans-serif; font-size:30px; font-weight:800; line-height:1.1; margin-bottom:4px; }
+.stat-l { font-size:11.5px; color:var(--txt2); line-height:1.4; }
+.stat-d { font-size:11px; margin-top:5px; font-weight:600; }
+
+/* ══════════════════════════════════════
+   COLORS
+══════════════════════════════════════ */
+.cacc { color: #a89eff; }
+.cgrn { color: var(--grn); }
+.cyel { color: var(--yel); }
+.cred { color: var(--red); }
+.corg { color: var(--org); }
+.ctxt { color: var(--txt2); }
+.cup  { color: var(--grn); }
+.cdn  { color: var(--red); }
+
+/* ══════════════════════════════════════
+   BADGE
+══════════════════════════════════════ */
+.bd { display:inline-flex; align-items:center; gap:4px; padding:2px 9px; border-radius:20px; font-size:10.5px; font-weight:600; white-space:nowrap; }
+.bd-grn { background:var(--grn-lt); color:var(--grn); border:1px solid var(--grn-brd); }
+.bd-yel { background:var(--yel-lt); color:var(--yel); border:1px solid var(--yel-brd); }
+.bd-red { background:var(--red-lt); color:var(--red); border:1px solid var(--red-brd); }
+.bd-acc { background:var(--acc-lt); color:#a89eff; border:1px solid var(--acc-brd); }
+.bd-gray { background:rgba(255,255,255,0.06); color:var(--txt2); border:1px solid var(--brd); }
+.bd-org { background:rgba(249,115,22,0.12); color:var(--org); border:1px solid rgba(249,115,22,0.3); }
+
+/* ══════════════════════════════════════
+   TABLE
+══════════════════════════════════════ */
+.tbl { width:100%; border-collapse:collapse; font-size:12px; }
+.tbl th { text-align:left; padding:8px 12px; color:var(--txt2); font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.4px; border-bottom:1px solid var(--brd); }
+.tbl td { padding:10px 12px; border-bottom:1px solid rgba(255,255,255,0.04); vertical-align:middle; }
+.tbl tr:last-child td { border-bottom:none; }
+.tbl tr:hover td { background:rgba(255,255,255,0.025); }
+.tbl-highlight td { background:rgba(16,185,129,0.06) !important; }
+
+/* ══════════════════════════════════════
+   ROW
+══════════════════════════════════════ */
+.row { display:flex; justify-content:space-between; align-items:center; padding:9px 0; border-bottom:1px solid rgba(255,255,255,0.05); }
+.row:last-child { border-bottom:none; }
+.row-l { font-size:12px; color:var(--txt2); }
+.row-v { font-size:13px; font-weight:600; }
+
+/* ══════════════════════════════════════
+   ALERT
+══════════════════════════════════════ */
+.al { padding:9px 13px; border-radius:var(--r-sm); font-size:12px; display:flex; gap:8px; align-items:flex-start; margin-bottom:8px; border:1px solid; }
+.al-s { background:var(--grn-lt); border-color:var(--grn-brd); color:#6ee7b7; }
+.al-w { background:var(--yel-lt); border-color:var(--yel-brd); color:#fcd34d; }
+.al-i { background:var(--acc-lt); border-color:var(--acc-brd); color:#c4bfff; }
+.al-r { background:var(--red-lt); border-color:var(--red-brd); color:#fca5a5; }
+
+/* ══════════════════════════════════════
+   PROGRESS
+══════════════════════════════════════ */
+.pb-wrap { background:rgba(255,255,255,0.08); border-radius:3px; height:5px; overflow:hidden; margin-top:4px; }
+.pb { height:100%; border-radius:3px; }
+
+/* ══════════════════════════════════════
+   DIVIDER
+══════════════════════════════════════ */
+.dv { height:1px; background:var(--brd); margin:14px 0; }
+
+/* ══════════════════════════════════════
+   FUNNEL
+══════════════════════════════════════ */
+.frow { display:flex; align-items:center; gap:10px; margin-bottom:8px; }
+.flab { font-size:11px; color:var(--txt2); width:130px; flex-shrink:0; text-align:right; }
+.fwrap { flex:1; background:rgba(255,255,255,0.06); border-radius:3px; height:26px; overflow:hidden; }
+.fbar { height:100%; border-radius:3px; display:flex; align-items:center; padding-left:10px; font-size:11.5px; font-weight:700; }
+.fval { font-size:11px; color:var(--txt2); width:40px; flex-shrink:0; text-align:right; }
+.floss { font-size:10px; color:var(--red); width:34px; flex-shrink:0; }
+
+/* ══════════════════════════════════════
+   MINI BAR CHART
+══════════════════════════════════════ */
+.bars { display:flex; align-items:flex-end; gap:6px; height:68px; padding-bottom:20px; }
+.bar { flex:1; border-radius:3px 3px 0 0; position:relative; min-width:12px; }
+.bar span { position:absolute; bottom:-18px; left:50%; transform:translateX(-50%); font-size:9px; color:var(--txt2); white-space:nowrap; }
+
+/* ══════════════════════════════════════
+   SOURCE ROWS (donut alternative)
+══════════════════════════════════════ */
+.src-row { display:flex; align-items:center; gap:8px; margin-bottom:9px; }
+.src-dot { width:7px; height:7px; border-radius:50%; flex-shrink:0; }
+.src-lbl { font-size:12px; color:var(--txt2); flex:1; }
+.src-bw { width:90px; background:rgba(255,255,255,0.07); border-radius:3px; height:5px; }
+.src-b { height:5px; border-radius:3px; }
+.src-v { font-size:12px; font-weight:600; width:28px; text-align:right; }
+
+/* ══════════════════════════════════════
+   ROI HERO
+══════════════════════════════════════ */
+.roi-hero {
+  background: linear-gradient(135deg, rgba(16,185,129,0.1), rgba(108,99,255,0.07));
+  border: 1px solid rgba(16,185,129,0.28);
+  border-radius: var(--r-lg);
+  padding: 28px;
+}
+.roi-num { font-family:'Syne',sans-serif; font-size:44px; font-weight:800; color:var(--grn); letter-spacing:-2px; line-height:1; }
+.roi-sub { font-size:13px; color:rgba(16,185,129,0.7); margin-top:4px; }
+
+/* ══════════════════════════════════════
+   STATUS DOT
+══════════════════════════════════════ */
+.sdot { width:7px; height:7px; border-radius:50%; flex-shrink:0; display:inline-block; }
+.sdot-live { box-shadow: 0 0 0 3px rgba(16,185,129,0.2); animation: pulse 2s infinite; }
+@keyframes pulse { 0%,100%{box-shadow:0 0 0 3px rgba(16,185,129,0.2)} 50%{box-shadow:0 0 0 5px rgba(16,185,129,0.08)} }
+
+/* ══════════════════════════════════════
+   TIMELINE
+══════════════════════════════════════ */
+.tl-item { display:flex; gap:0; }
+.tl-l { display:flex; flex-direction:column; align-items:center; width:40px; flex-shrink:0; }
+.tl-dot { width:30px; height:30px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:700; flex-shrink:0; z-index:1; }
+.tl-line { flex:1; width:1px; background:var(--brd); min-height:14px; }
+.tl-body { flex:1; padding:0 0 22px 14px; }
+.tl-day { font-size:10px; color:var(--txt3); text-transform:uppercase; letter-spacing:0.6px; margin-bottom:2px; }
+.tl-title { font-size:13px; font-weight:600; margin-bottom:4px; }
+.tl-desc { font-size:12px; color:var(--txt2); line-height:1.55; }
+
+/* ══════════════════════════════════════
+   BUTTON
+══════════════════════════════════════ */
+.btn {
+  display:inline-flex; align-items:center; gap:7px;
+  padding:9px 18px; border-radius:var(--r-sm);
+  font-size:13px; font-weight:600; cursor:pointer;
+  transition:all 0.15s; border:none; font-family:inherit;
+}
+.btn-pri { background:var(--acc); color:#fff; }
+.btn-pri:hover { background:#7d75ff; transform:translateY(-1px); }
+.btn-out { background:transparent; color:#a89eff; border:1px solid var(--acc-brd); }
+.btn-out:hover { background:var(--acc-lt); }
+.btn-sm { padding:7px 13px; font-size:12px; }
+
+/* ══════════════════════════════════════
+   ONLINE BADGE
+══════════════════════════════════════ */
+.live-badge {
+  display:inline-flex; align-items:center; gap:5px;
+  padding:4px 10px; border-radius:20px;
+  font-size:11px; font-weight:600;
+  background:var(--grn-lt); color:var(--grn); border:1px solid var(--grn-brd);
+}
+.live-dot { width:6px; height:6px; border-radius:50%; background:var(--grn); animation:pulse 2s infinite; }
+
+/* ══════════════════════════════════════
+   SCROLLBAR
+══════════════════════════════════════ */
+::-webkit-scrollbar { width:4px; height:4px; }
+::-webkit-scrollbar-track { background:transparent; }
+::-webkit-scrollbar-thumb { background:rgba(108,99,255,0.3); border-radius:2px; }
+
+/* ══════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════ */
+@media (max-width:860px) {
+  .g4 { grid-template-columns:1fr 1fr; }
+}
+@media (max-width:640px) {
+  .g2,.g3 { grid-template-columns:1fr; }
+  .g4 { grid-template-columns:1fr 1fr; }
+  .screen { padding:16px 14px 40px; }
+  .nav { padding:0 14px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════ NAV ══════════ -->
+<nav class="nav">
+  <div class="logo">
+    <div class="logo-dot"></div>
+    Co-Founder AI
+  </div>
+  <div class="tabs">
+    <div class="tab on"  onclick="show('dash')"><i class="fa-solid fa-chart-bar"></i> Дашборд</div>
+    <div class="tab"     onclick="show('chat')"><i class="fa-regular fa-message"></i> AI-диалоги</div>
+    <div class="tab"     onclick="show('roi')"><i class="fa-solid fa-coins"></i> ROI-отчёт</div>
+    <div class="tab"     onclick="show('ads')"><i class="fa-solid fa-bullseye"></i> Реклама</div>
+    <div class="tab"     onclick="show('ob')"><i class="fa-solid fa-rocket"></i> Воронка</div>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════
+     ЭКРАН 1 — ДАШБОРД
+══════════════════════════════════════ -->
+<div id="s-dash" class="screen on">
+  <div class="ph">
+    <div>
+      <div class="ph-t">Denta Plus · Алматы</div>
+      <div class="ph-s">Июнь 2025 · Co-Founder AI активен · 34-й день работы</div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button class="btn btn-out btn-sm" onclick="show('roi')">ROI-отчёт →</button>
+      <button class="btn btn-pri btn-sm" onclick="show('ads')">Реклама →</button>
+    </div>
+  </div>
+
+  <div class="g4 mb20">
+    <div class="stat"><div class="stat-n cacc">74</div><div class="stat-l">Заявок за июнь</div><div class="stat-d cup">▲ +9 vs май</div></div>
+    <div class="stat"><div class="stat-n cgrn">46</div><div class="stat-l">Записей от AI</div><div class="stat-d cup">конверсия 62%</div></div>
+    <div class="stat"><div class="stat-n cyel">39</div><div class="stat-l">Пришли на приём</div><div class="stat-d cyel">no-show 15%</div></div>
+    <div class="stat"><div class="stat-n cgrn">7,1M ₸</div><div class="stat-l">Выручка</div><div class="stat-d cup">▲ +1,2M vs май</div></div>
+  </div>
+
+  <div class="g2 mb12">
+    <div class="card">
+      <div class="sec">Воронка конверсии</div>
+      <div class="frow"><div class="flab">Заявки</div><div class="fwrap"><div class="fbar" style="width:100%;background:#6C63FF;color:#fff;">74</div></div><div class="fval">100%</div><div class="floss"></div></div>
+      <div class="frow"><div class="flab">Ответ ≤5 мин</div><div class="fwrap"><div class="fbar" style="width:93%;background:#3b82f6;color:#fff;">69</div></div><div class="fval">93%</div><div class="floss">−5</div></div>
+      <div class="frow"><div class="flab">Диалог открыт</div><div class="fwrap"><div class="fbar" style="width:76%;background:#0891b2;color:#fff;">56</div></div><div class="fval">76%</div><div class="floss">−13</div></div>
+      <div class="frow"><div class="flab">Записались</div><div class="fwrap"><div class="fbar" style="width:62%;background:#d97706;color:#fff;">46</div></div><div class="fval">62%</div><div class="floss">−10</div></div>
+      <div class="frow"><div class="flab">Пришли</div><div class="fwrap"><div class="fbar" style="width:53%;background:#059669;color:#fff;">39</div></div><div class="fval">53%</div><div class="floss">−7</div></div>
+      <div style="margin-top:12px;padding:9px 12px;background:var(--grn-lt);border:1px solid var(--grn-brd);border-radius:var(--r-sm);font-size:11.5px;color:var(--grn);">
+        <i class="fa-solid fa-bolt"></i> AI закрыл 46 из 74 заявок. До AI в нише — ~18%.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="sec">Источники лидов</div>
+      <div class="src-row"><div class="src-dot" style="background:#E1306C;"></div><div class="src-lbl">Instagram / Facebook</div><div class="src-bw"><div class="src-b" style="width:57%;background:#E1306C;"></div></div><div class="src-v cacc">42</div></div>
+      <div class="src-row"><div class="src-dot" style="background:#25D366;"></div><div class="src-lbl">WhatsApp органика</div><div class="src-bw"><div class="src-b" style="width:27%;background:#25D366;"></div></div><div class="src-v">20</div></div>
+      <div class="src-row"><div class="src-dot" style="background:#1E88E5;"></div><div class="src-lbl">2GIS</div><div class="src-bw"><div class="src-b" style="width:16%;background:#1E88E5;"></div></div><div class="src-v">12</div></div>
+      <div class="dv"></div>
+      <div class="row"><div class="row-l">Лучший канал по конверсии</div><div><span class="bd bd-grn">Instagram 64%</span></div></div>
+      <div class="row"><div class="row-l">Цена одной записи</div><div class="row-v">4 200 ₸</div></div>
+      <div class="dv"></div>
+      <div class="sec" style="margin-bottom:8px;">Динамика (недели июня)</div>
+      <div class="bars">
+        <div class="bar" style="height:45%;background:rgba(108,99,255,0.3);"><span>Нд1<br>14</span></div>
+        <div class="bar" style="height:62%;background:rgba(108,99,255,0.45);"><span>Нд2<br>18</span></div>
+        <div class="bar" style="height:78%;background:rgba(108,99,255,0.65);"><span>Нд3<br>22</span></div>
+        <div class="bar" style="height:100%;background:#6C63FF;"><span style="color:#a89eff;font-weight:600;">Нд4<br>20+</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="sec">Задачи AI сегодня</div>
+    <div class="g2">
+      <div>
+        <div class="al al-s"><i class="fa-solid fa-check"></i> Отправлено 14 напоминаний о визите завтра</div>
+        <div class="al al-s"><i class="fa-solid fa-check"></i> Реклама: потрачено 38 500 ₸, 11 заявок сегодня</div>
+      </div>
+      <div>
+        <div class="al al-w"><i class="fa-solid fa-bolt"></i> 4 лида без ответа 48ч — реактивация запущена</div>
+        <div class="al al-i"><i class="fa-solid fa-chart-line"></i> A/B тест: оффер «имплантация» обгоняет на 18%</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     ЭКРАН 2 — AI-ДИАЛОГИ
+══════════════════════════════════════ -->
+<div id="s-chat" class="screen">
+  <div class="ph">
+    <div><div class="ph-t">AI-диалоги · Статистика</div><div class="ph-s">Июнь 2025 · WhatsApp + Instagram Direct</div></div>
+  </div>
+
+  <div class="g4 mb20">
+    <div class="stat"><div class="stat-n cacc">74</div><div class="stat-l">Диалогов открыто</div><div class="stat-d cup">▲ +9 vs май</div></div>
+    <div class="stat"><div class="stat-n cgrn">46</div><div class="stat-l">Завершились записью</div><div class="stat-d">62% конверсия</div></div>
+    <div class="stat"><div class="stat-n cyel">11</div><div class="stat-l">Передано администратору</div><div class="stat-d ctxt">15% от всех</div></div>
+    <div class="stat"><div class="stat-n cacc" style="font-size:22px;line-height:1.4;">3 сек</div><div class="stat-l">Среднее время ответа AI</div><div class="stat-d cup">было: след. день</div></div>
+  </div>
+
+  <div class="g2 mb12">
+    <div class="card">
+      <div class="sec">Возражения — результат</div>
+      <table class="tbl">
+        <thead><tr><th>Возражение</th><th>Кол-во</th><th>Записались</th><th>%</th></tr></thead>
+        <tbody>
+          <tr><td><span class="bd bd-yel">«Дорого»</span></td><td>22</td><td>9</td><td class="cgrn" style="font-weight:700;">41%</td></tr>
+          <tr><td><span class="bd bd-gray">«Я подумаю»</span></td><td>17</td><td>5</td><td class="cyel" style="font-weight:700;">29%</td></tr>
+          <tr><td><span class="bd bd-red">«Больно/страшно»</span></td><td>9</td><td>5</td><td class="cgrn" style="font-weight:700;">56%</td></tr>
+          <tr><td><span class="bd bd-gray">Игнор 48ч</span></td><td>14</td><td>3</td><td class="corg" style="font-weight:700;">21%</td></tr>
+          <tr><td><span class="bd bd-acc">Без возражений</span></td><td>12</td><td>12</td><td class="cgrn" style="font-weight:700;">100%</td></tr>
+        </tbody>
+      </table>
+      <div style="margin-top:12px;padding:9px 12px;background:var(--grn-lt);border:1px solid var(--grn-brd);border-radius:var(--r-sm);font-size:11.5px;color:var(--grn);">
+        Средняя конверсия на возражение: <strong>38%</strong>. До AI в нише — ~5%.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="sec">По каналам</div>
+      <div class="row"><div style="display:flex;align-items:center;gap:7px;"><div class="sdot" style="background:#25D366;"></div><div class="row-l">WhatsApp</div></div><div style="text-align:right;"><div class="row-v">49 диалогов</div><div style="font-size:10px;color:var(--txt2);">конверсия 63%</div></div></div>
+      <div class="row"><div style="display:flex;align-items:center;gap:7px;"><div class="sdot" style="background:#E1306C;"></div><div class="row-l">Instagram Direct</div></div><div style="text-align:right;"><div class="row-v">25 диалогов</div><div style="font-size:10px;color:var(--txt2);">конверсия 60%</div></div></div>
+      <div class="dv"></div>
+      <div class="sec" style="margin-bottom:8px;">По времени суток</div>
+      <div class="row"><div class="row-l">09:00–18:00 (рабочее)</div><div class="row-v">28 <span style="font-size:10px;color:var(--txt2);">38%</span></div></div>
+      <div class="row"><div class="row-l">18:00–23:00 (вечер)</div><div style="text-align:right;"><div class="row-v cacc">31 <span style="font-size:10px;">42%</span></div><div style="font-size:10px;color:var(--grn);">↑ главная ценность AI</div></div></div>
+      <div class="row"><div class="row-l">23:00–09:00 (ночь)</div><div class="row-v">15 <span style="font-size:10px;color:var(--txt2);">20%</span></div></div>
+      <div style="margin-top:12px;padding:9px 12px;background:var(--acc-lt);border:1px solid var(--acc-brd);border-radius:var(--r-sm);font-size:11.5px;color:#c4bfff;">
+        62% диалогов вне рабочего времени — все обработаны без задержки.
+      </div>
+    </div>
+  </div>
+
+  <div class="g3">
+    <div class="card">
+      <div class="sec">Реактивация лидов</div>
+      <div class="row"><div class="row-l">Запущено реактиваций</div><div class="row-v">18</div></div>
+      <div class="row"><div class="row-l">Откликнулись</div><div class="row-v cgrn">6</div></div>
+      <div class="row"><div class="row-l">Записались</div><div class="row-v cgrn">4</div></div>
+      <div class="row"><div class="row-l">Выручка от реактивации</div><div class="row-v cgrn">420 000 ₸</div></div>
+    </div>
+    <div class="card">
+      <div class="sec">Напоминания о визите</div>
+      <div class="row"><div class="row-l">Отправлено</div><div class="row-v">46</div></div>
+      <div class="row"><div class="row-l">Подтвердили</div><div class="row-v cgrn">38</div></div>
+      <div class="row"><div class="row-l">Перенесли</div><div class="row-v cyel">5</div></div>
+      <div class="row"><div class="row-l">No-show</div><div class="row-v corg">7 <span style="font-size:10px;">(15%)</span></div></div>
+    </div>
+    <div class="card">
+      <div class="sec">Передача администратору</div>
+      <div class="row"><div class="row-l">Передано диалогов</div><div class="row-v">11</div></div>
+      <div class="row"><div class="row-l">Медицинские вопросы</div><div class="row-v">6</div></div>
+      <div class="row"><div class="row-l">VIP / конфликт</div><div class="row-v">3</div></div>
+      <div class="row"><div class="row-l">Итог: записались</div><div class="row-v cgrn">9 из 11</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     ЭКРАН 3 — ROI
+══════════════════════════════════════ -->
+<div id="s-roi" class="screen">
+  <div class="ph">
+    <div><div class="ph-t">ROI-отчёт · Июнь 2025</div><div class="ph-s">Denta Plus · Алматы · Автоматически сформирован Co-Founder AI</div></div>
+    <button class="btn btn-pri btn-sm"><i class="fa-solid fa-download"></i> Скачать PDF</button>
+  </div>
+
+  <div class="roi-hero mb16">
+    <div style="font-size:11px;font-weight:700;color:var(--grn);text-transform:uppercase;letter-spacing:0.9px;margin-bottom:8px;opacity:0.8;">Итог месяца</div>
+    <div class="roi-num">+5 850 000 ₸</div>
+    <div class="roi-sub">привлечено AI-воронкой за июнь 2025</div>
+    <div style="display:flex;gap:28px;flex-wrap:wrap;margin-top:20px;">
+      <div><div style="font-family:'Syne',sans-serif;font-size:28px;font-weight:800;color:var(--grn);">39</div><div style="font-size:11px;color:rgba(16,185,129,0.7);">клиентов пришли</div></div>
+      <div><div style="font-family:'Syne',sans-serif;font-size:28px;font-weight:800;color:var(--grn);">×5.85</div><div style="font-size:11px;color:rgba(16,185,129,0.7);">ROI на подписку</div></div>
+      <div><div style="font-family:'Syne',sans-serif;font-size:28px;font-weight:800;color:var(--grn);">62%</div><div style="font-size:11px;color:rgba(16,185,129,0.7);">конверсия заявка→запись</div></div>
+    </div>
+  </div>
+
+  <div class="g2 mb12">
+    <div class="card">
+      <div class="sec">Динамика по месяцам</div>
+      <div class="bars" style="margin-top:8px;">
+        <div class="bar" style="height:26%;background:rgba(255,255,255,0.12);"><span>Мар<br>1,5M</span></div>
+        <div class="bar" style="height:42%;background:rgba(108,99,255,0.35);"><span>Апр<br>2,3M</span></div>
+        <div class="bar" style="height:64%;background:rgba(108,99,255,0.6);"><span>Май<br>4,2M</span></div>
+        <div class="bar" style="height:100%;background:#6C63FF;"><span style="color:#a89eff;font-weight:600;">Июн<br>5,85M</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="sec">Из чего сложилась выручка</div>
+      <div class="row"><div><div class="row-l">Новые клиенты через AI-воронку</div><div style="font-size:10px;color:var(--txt2);">39 клиентов × ср. чек 135 000 ₸</div></div><div class="row-v cgrn">5 265 000 ₸</div></div>
+      <div class="row"><div><div class="row-l">Реактивированные лиды</div><div style="font-size:10px;color:var(--txt2);">4 клиента вернулись после авторассылки</div></div><div class="row-v cacc">420 000 ₸</div></div>
+      <div class="row"><div><div class="row-l">Спасённые от no-show</div><div style="font-size:10px;color:var(--txt2);">напоминания удержали 7 визитов</div></div><div class="row-v cyel">165 000 ₸</div></div>
+      <div class="dv"></div>
+      <div class="row" style="border:none;"><div style="font-weight:700;font-size:13px;">Итого выручки</div><div class="row-v cgrn" style="font-size:15px;">5 850 000 ₸</div></div>
+      <div style="padding:9px 12px;background:var(--acc-lt);border:1px solid var(--acc-brd);border-radius:var(--r-sm);font-size:11.5px;margin-top:10px;">
+        <span style="color:var(--txt2);">Подписка: </span><strong style="color:var(--txt);">1 000 000 ₸/мес</strong>
+        <span style="color:var(--grn);margin-left:10px;font-weight:700;">ROI ×5.85</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="sec">Что AI сделал за июнь</div>
+    <div class="g4">
+      <div style="text-align:center;padding:14px 8px;">
+        <div style="font-family:'Syne',sans-serif;font-size:28px;font-weight:800;color:#a89eff;margin-bottom:4px;">74</div>
+        <div style="font-size:11px;color:var(--txt2);">заявок обработано<br>24/7 без задержек</div>
+      </div>
+      <div style="text-align:center;padding:14px 8px;border-left:1px solid var(--brd);">
+        <div style="font-family:'Syne',sans-serif;font-size:28px;font-weight:800;color:var(--grn);margin-bottom:4px;">18</div>
+        <div style="font-size:11px;color:var(--txt2);">возражений «дорого»<br>закрыто в запись</div>
+      </div>
+      <div style="text-align:center;padding:14px 8px;border-left:1px solid var(--brd);">
+        <div style="font-family:'Syne',sans-serif;font-size:28px;font-weight:800;color:var(--yel);margin-bottom:4px;">46</div>
+        <div style="font-size:11px;color:var(--txt2);">напоминаний<br>о визите отправлено</div>
+      </div>
+      <div style="text-align:center;padding:14px 8px;border-left:1px solid var(--brd);">
+        <div style="font-family:'Syne',sans-serif;font-size:28px;font-weight:800;color:var(--org);margin-bottom:4px;">18</div>
+        <div style="font-size:11px;color:var(--txt2);">реактиваций<br>потерянных лидов</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     ЭКРАН 4 — РЕКЛАМА
+══════════════════════════════════════ -->
+<div id="s-ads" class="screen">
+  <div class="ph">
+    <div><div class="ph-t">Реклама · Ads Manager</div><div class="ph-s">Instagram / Facebook · Июнь 2025 · AI-таргетолог управляет кампаниями</div></div>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+      <div class="live-badge"><div class="live-dot"></div>Кампании активны</div>
+      <button class="btn btn-out btn-sm"><i class="fa-solid fa-download"></i> Экспорт</button>
+    </div>
+  </div>
+
+  <div class="g4 mb16">
+    <div class="stat"><div class="stat-n cyel">284 000 ₸</div><div class="stat-l">Потрачено за июнь</div><div class="stat-d ctxt">бюджет 300 000 ₸</div></div>
+    <div class="stat"><div class="stat-n cacc">42</div><div class="stat-l">Заявок из рекламы</div><div class="stat-d cup">▲ +11 vs май</div></div>
+    <div class="stat"><div class="stat-n cgrn">6 762 ₸</div><div class="stat-l">CPL — цена заявки</div><div class="stat-d cup">▼ −1 200 ₸ vs май</div></div>
+    <div class="stat"><div class="stat-n cgrn">4 200 ₸</div><div class="stat-l">Цена одной записи</div><div class="stat-d">конверсия 62%</div></div>
+  </div>
+
+  <div class="card mb12">
+    <div class="sec">Активные кампании</div>
+    <div style="overflow-x:auto;">
+      <table class="tbl" style="min-width:620px;">
+        <thead>
+          <tr><th>Кампания</th><th>Статус</th><th>Потрачено</th><th>Заявки</th><th>CPL</th><th>Записи</th><th>ROAS</th></tr>
+        </thead>
+        <tbody>
+          <tr class="tbl-highlight">
+            <td><div style="font-weight:600;font-size:12px;">Имплантация — рассрочка</div><div style="font-size:10px;color:var(--txt2);">Instagram · Алматы 25–50 лет</div></td>
+            <td><span class="bd bd-grn">Активна</span></td>
+            <td>128 400 ₸</td>
+            <td style="font-weight:700;color:#a89eff;">21</td>
+            <td class="cgrn" style="font-weight:600;">6 114 ₸</td>
+            <td style="font-weight:700;color:var(--grn);">16</td>
+            <td class="cgrn" style="font-weight:700;">×18.4 ↑</td>
+          </tr>
+          <tr>
+            <td><div style="font-weight:600;font-size:12px;">Брекеты — подростки</div><div style="font-size:10px;color:var(--txt2);">Instagram · родители 30–45</div></td>
+            <td><span class="bd bd-grn">Активна</span></td>
+            <td>84 200 ₸</td>
+            <td style="font-weight:700;color:#a89eff;">13</td>
+            <td class="cyel" style="font-weight:600;">6 477 ₸</td>
+            <td style="font-weight:700;color:var(--grn);">9</td>
+            <td class="cgrn" style="font-weight:700;">×9.6</td>
+          </tr>
+          <tr>
+            <td><div style="font-weight:600;font-size:12px;">Виниры — эстетика</div><div style="font-size:10px;color:var(--txt2);">Stories · 22–38 лет</div></td>
+            <td><span class="bd bd-yel">Тест A/B</span></td>
+            <td>71 400 ₸</td>
+            <td style="font-weight:700;color:#a89eff;">8</td>
+            <td class="corg" style="font-weight:600;">8 925 ₸</td>
+            <td style="font-weight:700;color:var(--yel);">5</td>
+            <td class="cyel" style="font-weight:700;">×6.2</td>
+          </tr>
+          <tr>
+            <td><div style="font-weight:600;font-size:12px;">Ретаргетинг — сайт</div><div style="font-size:10px;color:var(--txt2);">Facebook · тёплая аудитория</div></td>
+            <td><span class="bd bd-acc">Готовится</span></td>
+            <td style="color:var(--txt2);">—</td>
+            <td style="color:var(--txt2);">—</td>
+            <td style="color:var(--txt2);">—</td>
+            <td style="color:var(--txt2);">—</td>
+            <td style="color:var(--txt2);">—</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="g2">
+    <div class="card">
+      <div class="sec">Рекомендации AI-таргетолога</div>
+      <div class="al al-s"><i class="fa-solid fa-check"></i> «Имплантация» ROAS ×18.4 — увеличить бюджет на 30%</div>
+      <div class="al al-w"><i class="fa-solid fa-triangle-exclamation"></i> Виниры: CPL 8 925 ₸ выше нормы. Тест нового оффера запущен</div>
+      <div class="al al-i"><i class="fa-solid fa-flask"></i> A/B: версия Б (+18% CTR) побеждает. Переключить через 2 дня</div>
+      <div class="al al-i"><i class="fa-solid fa-users"></i> Lookalike от 71 клиента — готова к запуску</div>
+    </div>
+    <div class="card">
+      <div class="sec">Бюджет и эффективность</div>
+      <div class="row"><div class="row-l">Израсходовано</div><div><div style="font-size:12px;font-weight:600;">284 000 / 300 000 ₸</div><div class="pb-wrap" style="width:130px;"><div class="pb" style="width:95%;background:var(--yel);"></div></div></div></div>
+      <div class="row"><div class="row-l">Средний CTR</div><div class="row-v cgrn">2.9%</div></div>
+      <div class="row"><div class="row-l">Средний CPM</div><div class="row-v">1 840 ₸</div></div>
+      <div class="row"><div class="row-l">Общий ROAS</div><div class="row-v cgrn" style="font-size:16px;">×14.8</div></div>
+      <div class="row"><div class="row-l">Лучший день</div><div><span class="bd bd-grn">Пт 14 июня — 8 заявок</span></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     ЭКРАН 5 — ВОРОНКА
+══════════════════════════════════════ -->
+<div id="s-ob" class="screen">
+  <div class="ph">
+    <div><div class="ph-t">Воронка · Статус проекта</div><div class="ph-s">34-й день работы · Denta Plus · Все модули активны</div></div>
+  </div>
+
+  <div class="g2" style="align-items:start;">
+    <div class="card">
+      <div class="sec">История запуска</div>
+
+      <div class="tl-item">
+        <div class="tl-l">
+          <div class="tl-dot" style="background:var(--grn-lt);border:1px solid var(--grn-brd);color:var(--grn);"><i class="fa-solid fa-check" style="font-size:11px;"></i></div>
+          <div class="tl-line"></div>
+        </div>
+        <div class="tl-body">
+          <div class="tl-day">День 1 · 3 мая</div>
+          <div class="tl-title">WhatsApp Business + Instagram Direct</div>
+          <div class="tl-desc">Подключены оба канала. AI принимает заявки 24/7.</div>
+          <div style="margin-top:6px;"><span class="bd bd-grn">✓ Готово</span></div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-l">
+          <div class="tl-dot" style="background:var(--grn-lt);border:1px solid var(--grn-brd);color:var(--grn);"><i class="fa-solid fa-check" style="font-size:11px;"></i></div>
+          <div class="tl-line"></div>
+        </div>
+        <div class="tl-body">
+          <div class="tl-day">День 2 · 4 мая</div>
+          <div class="tl-title">Скрипты под стоматологию</div>
+          <div class="tl-desc">12 сценариев: первый ответ, «дорого», «больно», запись, напоминание, реактивация.</div>
+          <div style="margin-top:6px;"><span class="bd bd-grn">✓ 12 сценариев</span></div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-l">
+          <div class="tl-dot" style="background:var(--grn-lt);border:1px solid var(--grn-brd);color:var(--grn);"><i class="fa-solid fa-check" style="font-size:11px;"></i></div>
+          <div class="tl-line"></div>
+        </div>
+        <div class="tl-body">
+          <div class="tl-day">Дни 3–4 · 5–6 мая</div>
+          <div class="tl-title">Запуск рекламы</div>
+          <div class="tl-desc">AI CMO разработал офферы. AI-таргетолог запустил 3 кампании с тестом креативов.</div>
+          <div style="margin-top:6px;display:flex;gap:5px;flex-wrap:wrap;"><span class="bd bd-grn">✓ 3 кампании</span><span class="bd bd-gray">300 000 ₸/мес</span></div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-l">
+          <div class="tl-dot" style="background:var(--grn-lt);border:1px solid var(--grn-brd);color:var(--grn);"><i class="fa-solid fa-check" style="font-size:11px;"></i></div>
+          <div class="tl-line"></div>
+        </div>
+        <div class="tl-body">
+          <div class="tl-day">День 5 · 7 мая</div>
+          <div class="tl-title">Тест воронки и первые клиенты</div>
+          <div class="tl-desc">Проверены все сценарии. Первые 3 записи. Скрипт «дорого» откалиброван — конверсия с 18% до 41%.</div>
+          <div style="margin-top:6px;"><span class="bd bd-grn">✓ Первые клиенты</span></div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-l">
+          <div class="tl-dot" style="background:var(--acc-lt);border:1px solid var(--acc-brd);color:#a89eff;font-size:10px;font-weight:800;">34</div>
+          <div class="tl-line"></div>
+        </div>
+        <div class="tl-body">
+          <div class="tl-day">Сейчас · День 34</div>
+          <div class="tl-title cacc">Воронка работает в полную силу</div>
+          <div class="tl-desc">74 заявки в июне, 62% конверсия, ROI ×5.85. Все модули активны.</div>
+          <div style="margin-top:6px;display:flex;gap:5px;flex-wrap:wrap;"><span class="bd bd-acc">● Сейчас</span><span class="bd bd-grn">ROI ×5.85</span></div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-l">
+          <div class="tl-dot" style="background:var(--bg4);border:1px solid var(--brd);color:var(--txt2);font-size:12px;">→</div>
+        </div>
+        <div class="tl-body" style="padding-bottom:0;">
+          <div class="tl-day">Ближайшие планы</div>
+          <div class="tl-title ctxt">Масштабирование</div>
+          <div class="tl-desc">Lookalike-аудитория, кампания «Детская стоматология», подключение 2GIS-лидов.</div>
+          <div style="margin-top:6px;"><span class="bd bd-gray">В плане</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:12px;">
+      <div class="card">
+        <div class="sec">Что сейчас в работе</div>
+        <div class="row"><div style="display:flex;align-items:center;gap:8px;"><div class="sdot sdot-live" style="background:var(--grn);"></div><div class="row-l">AI-продажник 24/7</div></div><span class="bd bd-grn">Активен</span></div>
+        <div class="row"><div style="display:flex;align-items:center;gap:8px;"><div class="sdot sdot-live" style="background:var(--grn);"></div><div class="row-l">Реклама Instagram (3 кампании)</div></div><span class="bd bd-grn">Активна</span></div>
+        <div class="row"><div style="display:flex;align-items:center;gap:8px;"><div class="sdot sdot-live" style="background:var(--grn);"></div><div class="row-l">Напоминания о визите</div></div><span class="bd bd-grn">Активны</span></div>
+        <div class="row"><div style="display:flex;align-items:center;gap:8px;"><div class="sdot sdot-live" style="background:var(--grn);"></div><div class="row-l">Реактивация лидов 48ч</div></div><span class="bd bd-grn">Активна</span></div>
+        <div class="row"><div style="display:flex;align-items:center;gap:8px;"><div class="sdot" style="background:var(--yel);"></div><div class="row-l">A/B тест оффера «Виниры»</div></div><span class="bd bd-yel">Идёт тест</span></div>
+        <div class="row"><div style="display:flex;align-items:center;gap:8px;"><div class="sdot" style="background:var(--acc);"></div><div class="row-l">Lookalike-аудитория</div></div><span class="bd bd-acc">Готовится</span></div>
+        <div class="row"><div style="display:flex;align-items:center;gap:8px;"><div class="sdot" style="background:var(--txt3);"></div><div class="row-l">Детская стоматология</div></div><span class="bd bd-gray">В плане</span></div>
+        <div class="row"><div style="display:flex;align-items:center;gap:8px;"><div class="sdot" style="background:var(--txt3);"></div><div class="row-l">Подключение 2GIS-лидов</div></div><span class="bd bd-gray">В плане</span></div>
+      </div>
+
+      <div class="card">
+        <div class="sec">Итог 34 дней</div>
+        <div class="row"><div class="row-l">Всего заявок обработано</div><div class="row-v cacc">138</div></div>
+        <div class="row"><div class="row-l">Записей через AI</div><div class="row-v cgrn">85</div></div>
+        <div class="row"><div class="row-l">Клиентов пришли</div><div class="row-v cgrn">71</div></div>
+        <div class="row"><div class="row-l">Выручка за 2 месяца</div><div class="row-v cgrn">10,05M ₸</div></div>
+        <div class="row"><div class="row-l">Потрачено на подписку</div><div class="row-v">2 000 000 ₸</div></div>
+        <div class="row" style="border:none;"><div style="font-weight:700;font-size:13px;">Итоговый ROI</div><div class="row-v cgrn" style="font-size:17px;">×5.0</div></div>
+      </div>
+
+      <div class="card">
+        <div class="sec">Следующий шаг</div>
+        <div style="font-size:12.5px;color:var(--txt2);line-height:1.6;margin-bottom:14px;">
+          Запустить lookalike-аудиторию на основе 71 клиента. CPL снизится с 6 762 ₸ до ~4 500 ₸ — больше заявок без роста бюджета.
+        </div>
+        <button class="btn btn-pri" style="width:100%;justify-content:center;">
+          Запустить lookalike <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function show(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('on'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('on'));
+  document.getElementById('s-' + id).classList.add('on');
+  const map = { dash:0, chat:1, roi:2, ads:3, ob:4 };
+  document.querySelectorAll('.tab')[map[id]].classList.add('on');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
